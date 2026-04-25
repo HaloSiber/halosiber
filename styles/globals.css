@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================
+   IMPORT PIXEL FONTS
+   =========================== */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap');
+
+/* ===========================
+   CSS VARIABLES
+   =========================== */
+:root {
+  --cyan: #00FFFF;
+  --blue: #0080FF;
+  --cyan-dim: #00CCCC;
+  --bg: #000000;
+  --card-bg: #080808;
+  --border: #1a1a1a;
+}
+
+/* ===========================
+   BASE RESET
+   =========================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: 'Press Start 2P', monospace;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* ===========================
+   PIXEL CURSOR CUSTOM
+   =========================== */
+* {
+  cursor: crosshair;
+}
+a, button {
+  cursor: pointer;
+}
+
+/* ===========================
+   SCROLLBAR STYLING
+   =========================== */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cyan);
+  image-rendering: pixelated;
+}
+
+/* ===========================
+   PIXEL BORDER UTILITY
+   =========================== */
+.pixel-border {
+  border: 2px solid var(--cyan);
+  box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--cyan);
+  image-rendering: pixelated;
+}
+
+.pixel-border-blue {
+  border: 2px solid var(--blue);
+  box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--blue);
+}
+
+/* ===========================
+   GLOW UTILITIES
+   =========================== */
+.cyan-glow {
+  text-shadow: 0 0 10px var(--cyan), 0 0 20px var(--cyan), 0 0 40px var(--cyan);
+}
+
+.cyan-glow-sm {
+  text-shadow: 0 0 6px var(--cyan), 0 0 12px rgba(0,255,255,0.5);
+}
+
+.box-glow-cyan {
+  box-shadow: 0 0 20px rgba(0,255,255,0.25), 0 0 60px rgba(0,255,255,0.1), inset 0 0 20px rgba(0,255,255,0.03);
+}
+
+.box-glow-blue {
+  box-shadow: 0 0 20px rgba(0,128,255,0.25), 0 0 60px rgba(0,128,255,0.1);
+}
+
+/* ===========================
+   PIXEL SCANLINE OVERLAY
+   =========================== */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ===========================
+   INTRO LOADER ANIMATION
+   =========================== */
+.intro-overlay {
+  animation: fadeOutOverlay 0.4s ease-out 2.8s forwards;
+}
+
+@keyframes fadeOutOverlay {
+  0% { opacity: 1; }
+  100% { opacity: 0; pointer-events: none; }
+}
+
+/* ===========================
+   SECTION REVEAL
+   =========================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===========================
+   PIXEL GRID BACKGROUND
+   =========================== */
+.pixel-grid-bg {
+  background-image:
+    linear-gradient(rgba(0,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ===========================
+   3D CARD PERSPECTIVE
+   =========================== */
+.card-scene {
+  perspective: 1000px;
+  perspective-origin: center;
+}
+
+.card-body {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card-body.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+}
+
+/* ===========================
+   TYPING CURSOR
+   =========================== */
+.typing-cursor::after {
+  content: '█';
+  animation: blink 1s step-end infinite;
+  color: var(--cyan);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ===========================
+   PIXEL BUTTON
+   =========================== */
+.pixel-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 2px solid var(--cyan);
+  color: var(--cyan);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  text-decoration: none;
+  transition: all 0.1s;
+  image-rendering: pixelated;
+}
+
+.pixel-btn::before {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--cyan);
+  opacity: 0.4;
+  transition: all 0.1s;
+}
+
+.pixel-btn:hover {
+  background: rgba(0,255,255,0.08);
+  transform: translate(-2px, -2px);
+  box-shadow: 0 0 20px rgba(0,255,255,0.3);
+}
+
+.pixel-btn:hover::before {
+  transform: translate(4px, 4px);
+}
+
+.pixel-btn:active {
+  transform: translate(0, 0);
+}
+
+/* ===========================
+   SKILL / PROJECT CARD HOVER
+   =========================== */
+.skill-card {
+  transition: all 0.2s ease;
+  border: 1px solid #1a1a1a;
+}
+
+.skill-card:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 0 20px rgba(0,255,255,0.2), 4px 4px 0 var(--cyan);
+  transform: translate(-2px, -2px);
+}
+
+.project-card {
+  transition: all 0.2s ease;
+  border: 1px solid #1a1a1a;
+}
+
+.project-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 0 20px rgba(0,128,255,0.2), 4px 4px 0 var(--blue);
+  transform: translate(-2px, -2px);
+}
